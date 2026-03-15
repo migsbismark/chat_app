@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ephemeral Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Ephemeral Chat</h1>
+      <p class="subtitle">No messages are stored — everything disappears when you leave</p>
+    </header>
+
+    <div id="lobby" class="panel">
+      <h2>Get Started</h2>
+      <div class="name-row">
+        <label for="lobby-name-input">Your name</label>
+        <input type="text" id="lobby-name-input" placeholder="e.g. Alice (optional)" maxlength="32" />
+      </div>
+      <div class="actions">
+        <button id="btn-create" class="btn btn-primary">Create New Room</button>
+        <div class="divider">or double-click a room to join</div>
+        <div class="room-list-container">
+          <div id="room-list" class="room-list" role="list"></div>
+          <p id="room-list-empty" class="room-list-empty">No rooms open. Create one to get started.</p>
+        </div>
+      </div>
+      <p id="lobby-error" class="error" aria-live="polite"></p>
+    </div>
+
+    <div id="chat" class="panel hidden">
+      <div class="chat-header">
+        <span id="room-label" class="room-label"></span>
+        <div class="name-edit">
+          <span id="name-display" class="name-display"></span>
+          <input type="text" id="name-input" class="name-input hidden" placeholder="Your name" maxlength="32" />
+          <button id="btn-edit-name" class="btn btn-outline btn-sm">Edit name</button>
+        </div>
+        <button id="btn-leave" class="btn btn-outline">Leave Room</button>
+      </div>
+      <div class="chat-body">
+        <div id="messages" class="messages" role="log" aria-live="polite"></div>
+        <aside class="user-list-panel">
+          <h3 class="user-list-title">In this room</h3>
+          <ul id="user-list" class="user-list" role="list"></ul>
+        </aside>
+      </div>
+      <div class="input-area">
+        <input type="text" id="message-input" placeholder="Type a message... (/weather for weather)" maxlength="2000" autocomplete="off" />
+        <button id="btn-send" class="btn btn-primary">Send</button>
+      </div>
+    </div>
+
+    <div id="status" class="status" aria-live="polite">Connecting...</div>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
